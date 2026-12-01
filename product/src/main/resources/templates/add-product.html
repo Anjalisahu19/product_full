@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: #333;
+        }
+
+        .navbar {
+            background: #6d28d9;
+            color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: 0.3s;
+        }
+        .navbar a:hover {
+            color: #fbbf24;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #6d28d9;
+        }
+
+        form label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: 600;
+        }
+
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+
+        form button {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            border: none;
+            padding: 14px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s ease;
+        }
+
+        form button:hover {
+            background: linear-gradient(135deg, #9333ea, #db2777);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #6d28d9;
+            color: #fff;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo"><b>Admin Panel</b></div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/shop">Shop</a>
+            <a href="/admin/dashboard">Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Add Product Form -->
+    <div class="container">
+        <h2>Add New Product</h2>
+        <form th:action="@{/admin/products/add}" method="post" enctype="multipart/form-data">
+            <label for="name">Product Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter product name" required>
+
+            <label for="price">Price (₹)</label>
+            <input type="number" id="price" name="price" placeholder="Enter price" required>
+
+            <label for="stock">Stock Quantity</label>
+            <input type="number" id="stock" name="stock" placeholder="Enter stock" required>
+
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="">-- Select Category --</option>
+                <option>Electronics</option>
+                <option>Fashion</option>
+                <option>Books</option>
+                <option>Home</option>
+            </select>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" placeholder="Enter product description"></textarea>
+
+            <label for="image">Product Image</label>
+            <input type="file" id="image" name="image">
+
+            <button type="submit">Add Product</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 MyShop | Admin Panel
+    </div>
+
+</body>
+</html>

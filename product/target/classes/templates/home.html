@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Modern E-Commerce</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f9fafc;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #5a2fc2 !important;
+        }
+        .navbar-nav .nav-link {
+            color: #444 !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #5a2fc2 !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            background: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: linear-gradient(135deg, rgba(90,47,194,0.8), rgba(233,71,150,0.8));
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.5s ease-in-out;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        /* Button Style */
+        .btn-custom {
+            background: linear-gradient(135deg, #5a2fc2, #e94796);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            background: linear-gradient(135deg, #e94796, #5a2fc2);
+            transform: scale(1.05);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .categories h2 {
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 30px 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .category-card img {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+
+        /* Products */
+        .products {
+            padding: 60px 20px;
+            background: #fff;
+        }
+        .products h2 {
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #333;
+            text-align: center;
+        }
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card img {
+            height: 250px;
+            object-fit: cover;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+        .product-card .card-body {
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: #222;
+            color: #bbb;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .footer p {
+            margin: 0;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="/">ModernStore</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/shop">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="/cart">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/add}">Add Product</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Upgrade Your Style</h1>
+    <p>Trendy Collections with Amazing Discounts - Just for You</p>
+    <a href="/shop" class="btn btn-custom">Shop Now</a>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories">
+    <div class="container">
+        <h2>Shop by Category</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="category-card">
+                    <img src="https://img.icons8.com/color/96/clothes.png" alt="Fashion">
+                    <h5>Fashion</h5>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="category-card">
+                    <img src="https://img.icons8.com/color/96/smartphone.png" alt="Electronics">
+                    <h5>Electronics</h5>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="category-card">
+                    <img src="https://img.icons8.com/color/96/home.png" alt="Home">
+                    <h5>Home</h5>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="category-card">
+                    <img src="https://img.icons8.com/color/96/book.png" alt="Books">
+                    <h5>Books</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="products">
+    <div class="container">
+        <h2>Featured Products</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1606813902916-9d3a908a8f3c?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Product">
+                    <div class="card-body">
+                        <h5 class="card-title">Stylish Sneakers</h5>
+                        <p class="card-text">₹2,499</p>
+                        <a href="#" class="btn btn-custom">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1512499617640-c2f999098c01?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Product">
+                    <div class="card-body">
+                        <h5 class="card-title">Smart Watch</h5>
+                        <p class="card-text">₹4,999</p>
+                        <a href="#" class="btn btn-custom">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Product">
+                    <div class="card-body">
+                        <h5 class="card-title">Headphones</h5>
+                        <p class="card-text">₹1,999</p>
+                        <a href="#" class="btn btn-custom">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Product">
+                    <div class="card-body">
+                        <h5 class="card-title">Modern Lamp</h5>
+                        <p class="card-text">₹899</p>
+                        <a href="#" class="btn btn-custom">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>&copy; 2025 ModernStore. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

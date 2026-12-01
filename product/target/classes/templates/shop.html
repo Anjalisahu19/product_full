@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ModernStore - Shop</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #5a2fc2 !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: #444 !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #5a2fc2 !important;
+        }
+
+        .shop-header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .shop-header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            animation: fadeInDown 1s ease-in-out;
+        }
+
+        .shop-header p {
+            font-size: 1.2rem;
+            animation: fadeInUp 1.5s ease-in-out;
+        }
+
+        .product-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-shop {
+            background: #ff6ec7;
+            color: white;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: bold;
+            transition: all 0.4s ease-in-out;
+            animation: pulse 2s infinite;
+        }
+
+        .btn-shop:hover {
+            background: white;
+            color: #ff6ec7;
+            transform: scale(1.1);
+        }
+
+        /* 🔹 Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 110, 199, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 110, 199, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 110, 199, 0);
+            }
+        }
+
+        .footer {
+            background: #222;
+            color: #bbb;
+            padding: 40px 20px;
+            /* margin-bottom: 100px; */
+            margin-top: 250px;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/">ModernStore</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/shop">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/cart">Cart</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/add}" >Add Product</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🔹 Header -->
+    <div class="shop-header">
+        <h1>Upgrade Your Style</h1>
+        <p>Discover trendy collections with amazing discounts</p>
+        <a href="#products" class="btn btn-shop">Shop Now</a>
+    </div>
+
+    <!-- 🔹 Products Grid -->
+    <div class="container my-5" id="products">
+        <div class="row">
+            <div class="col-md-4 mb-4" th:each="p : ${products}">
+                <div class="card product-card">
+                    <img th:src="@{'https://picsum.photos/400/250?random=' + ${p.id}}" class="card-img-top"
+                        alt="Product">
+                    <div class="card-body text-center">
+                        <h5 class="card-title" th:text="${p.name}">Product Name</h5>
+                        <p class="card-text">₹<span th:text="${p.price}">999</span></p>
+                        <a href="#" class="btn btn-sm btn-primary">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔹 Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 ModernStore. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
